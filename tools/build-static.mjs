@@ -36,6 +36,25 @@ function deepRewrite(node) {
   return node;
 }
 
+const BASE_PATH = process.env.BASE_PATH || '/lanai-site';
+
+async function rewritePaths(dir) {
+  const EXTS = new Set(['.html', '.js', '.css', '.webmanifest', '.json']);
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  for (const e of entries) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) { await rewritePaths(p); continue; }
+    if (!EXTS.has(path.extname(e.name))) continue;
+    let t = await fs.readFile(p, 'utf8');
+    const before = t;
+    // "/assets/…   '/assets/…   (/assets/…  → 加前缀
+    t = t.replace(/(["'(=])\/(assets|music|uploads|materials)\//g, '$1' + BASE_PATH + '/$2/');
+    // 其余根路径资源
+    t = t.replace(/(["'(=])\/(manifest\.webmanifest|favicon\.ico|robots\.txt|sitemap\.xml|data\/)/g, '$1' + BASE_PATH + '/$2');
+    if (t !== before) await fs.writeFile(p, t);
+  }
+}
+
 async function main() {
   let site;
   const token = (process.env.GITHUB_TOKEN || '').trim();
@@ -90,6 +109,15 @@ async function main() {
   // 404 页
   try { await fs.copyFile(path.join(DOCS, '404.html'), path.join(DOCS, '404.html')); } catch (e) {}
   await fs.writeFile(path.join(DOCS, '.nojekyll'), '');
+  // manifest 的 start_url / scope 指向子路径
+  try {
+    const mp = path.join(DOCS, 'manifest.webmanifest');
+    const man = JSON.parse(await fs.readFile(mp, 'utf8'));
+    man.start_url = BASE_PATH + '/';
+    man.scope = BASE_PATH + '/';
+    await fs.writeFile(mp, JSON.stringify(man, null, 2));
+  } catch (e) {}
+  await rewritePaths(DOCS);
 
   console.log('[static] built docs/ — songs:', (rewritten.songs || []).length,
     'music:', (rewritten.music || []).length,

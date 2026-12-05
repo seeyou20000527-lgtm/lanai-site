@@ -177,7 +177,7 @@
       (items.length ? '<div class="pending-grid">' + items.map(function (i) {
         var isImg = /\.(png|jpe?g|webp|gif)$/i.test(i.image || '');
         return '<article class="pcard">' +
-          (isImg ? '<img loading="lazy" src="' + esc(i.image) + '" alt="" onerror="this.onerror=null;this.src=\'/assets/img/material-default.png\'">' : '<div class="ph">📦</div>') +
+          (isImg ? '<img loading="lazy" src="' + esc(i.image) + '" alt="" onerror="this.onerror=null;this.src=\'/lanai-site/assets/img/material-default.png\'">' : '<div class="ph">📦</div>') +
           '<div class="b"><h4>' + esc(i.title) + '</h4>' +
           '<p>' + esc(i.author) + ' · ' + esc(i.category) + ' · ' + fmtDate(i.createdAt) + '</p>' +
           '<div class="acts">' +
@@ -303,8 +303,8 @@
       '<div class="swatches" data-theme-for="musTheme">' + THEME_PRESETS.map(function (c) { return '<button type="button" class="sw" data-hex="' + c + '" style="background:' + c + '"></button>'; }).join('') + '</div></div></div>' +
       '<div class="fld"><label>B 站影片链接（选填）</label><input id="musBili" placeholder="https://www.bilibili.com/video/BV..."></div>' +
       '<div class="fld full"><label>封面</label><div class="img-row">' +
-      '<img class="img-thumb" id="thumb-music" src="/assets/img/avatar.png" alt="">' +
-      '<div class="img-col"><input id="musCover" placeholder="/assets/img/avatar.png">' +
+      '<img class="img-thumb" id="thumb-music" src="/lanai-site/assets/img/avatar.png" alt="">' +
+      '<div class="img-col"><input id="musCover" placeholder="/lanai-site/assets/img/avatar.png">' +
       '<div class="img-actions"><button type="button" class="btn btn-sm" data-pick="music" data-input="musCover" data-ratio="1" data-after="none">上传封面</button>' +
       '<span class="img-tip">不传就用头像</span></div></div></div></div>' +
       '<div class="fld full"><label>歌词（支持 LRC 时间轴，一行一句）</label><textarea id="musLyrics" style="min-height:96px" placeholder="[00:12.30]第一句歌词&#10;[00:16.10]第二句歌词"></textarea></div>' +
@@ -314,7 +314,7 @@
       '<h2 style="margin:0">已有歌曲 <span class="sub">共 ' + list.length + ' 首</span></h2>' +
       '<button class="btn btn-sm btn-solid" data-act="save-music">保存修改</button></div>' +
       (list.length ? list.map(function (m, i) {
-        return '<div class="music-item"><img src="' + esc(m.cover || '/assets/img/avatar.png') + '" alt="" onerror="this.onerror=null;this.src=\'/assets/img/avatar.png\'">' +
+        return '<div class="music-item"><img src="' + esc(m.cover || '/lanai-site/assets/img/avatar.png') + '" alt="" onerror="this.onerror=null;this.src=\'/lanai-site/assets/img/avatar.png\'">' +
           '<div class="b"><input value="' + esc(m.title) + '" data-mi="' + i + '" data-mf="title" placeholder="歌名">' +
           '<input value="' + esc(m.artist) + '" data-mi="' + i + '" data-mf="artist" placeholder="歌手">' +
           '<div class="mi-row"><input id="musCover' + i + '" value="' + esc(m.cover) + '" data-mi="' + i + '" data-mf="cover" placeholder="封面地址">' +
@@ -539,7 +539,7 @@
       '<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0">现有物料 <span class="sub">共 ' + (state.site.materials || []).length + ' 份</span></h2>' +
       '<button class="btn btn-sm btn-solid" data-act="save-mats">保存修改</button></div>' +
       '<div class="mats">' + (state.site.materials || []).map(function (m, i) {
-        return '<div class="mat-edit"><img src="' + esc(m.cover || '/assets/img/material-default.png') + '" alt="" onerror="this.onerror=null;this.src=\'/assets/img/material-default.png\'">' +
+        return '<div class="mat-edit"><img src="' + esc(m.cover || '/lanai-site/assets/img/material-default.png') + '" alt="" onerror="this.onerror=null;this.src=\'/lanai-site/assets/img/material-default.png\'">' +
           '<div class="b"><input value="' + esc(m.title) + '" data-mi="' + i + '" data-mf="title">' +
           '<input value="' + esc(m.desc) + '" data-mi="' + i + '" data-mf="desc">' +
           '<div style="display:flex;gap:6px"><input value="' + esc(m.category) + '" data-mi="' + i + '" data-mf="category" style="flex:1">' +
@@ -868,7 +868,7 @@
   function imgField(field, label, inputId, ratio, value, tip) {
     var style = ratio === 0 ? 'width:60px;height:60px;object-fit:contain;background:#fff' : (ratio === 1 ? '' : 'height:75px');
     return '<div class="fld"><label>' + label + '</label><div class="img-row">' +
-      '<img class="img-thumb" id="thumb-' + field + '" style="' + style + '" src="' + esc(value || '/assets/img/material-default.png') + '" alt="">' +
+      '<img class="img-thumb" id="thumb-' + field + '" style="' + style + '" src="' + esc(value || '/lanai-site/assets/img/material-default.png') + '" alt="">' +
       '<div class="img-col"><input id="' + inputId + '" value="' + esc(value || '') + '">' +
       '<div class="img-actions"><button type="button" class="btn btn-sm" data-pick="' + field + '" data-input="' + inputId + '" data-ratio="' + ratio + '">' +
       (ratio ? '上传 / 裁剪' : '上传') + '</button><span class="img-tip">' + tip + '</span></div></div></div></div>';

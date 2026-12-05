@@ -235,7 +235,7 @@
 
     if (!active.length) {
       hero.innerHTML = '<div class="notice-empty">' +
-        '<img src="/assets/img/chibi.png" alt="">' +
+        '<img src="/lanai-site/assets/img/chibi.png" alt="">' +
         '<div><h2>当前无活动公告</h2><p>休息中，下一场活动敬请期待～下面还有往期记录和最新资讯。</p></div>' +
         '</div>';
     } else {
@@ -494,7 +494,7 @@
     }).join('');
     var list = mats.filter(function (m) { return matFilter === '全部' || m.category === matFilter; });
     $('#matGrid').innerHTML = list.map(function (m) {
-      var cover = m.cover || (/\.(png|jpe?g|webp|gif)$/i.test(m.file || '') ? m.file : '/assets/img/material-default.png');
+      var cover = m.cover || (/\.(png|jpe?g|webp|gif)$/i.test(m.file || '') ? m.file : '/lanai-site/assets/img/material-default.png');
       return '<article class="mat"><div class="mat-cover"><img loading="lazy" src="' + esc(cover) + '" alt="' + esc(m.title) + '" onerror="' + IMG_FB + '"></div>' +
         '<div class="mat-body"><div class="mat-cat">' + esc(m.category) + (m.format ? ' · ' + esc(m.format) : '') + (m.res ? ' · ' + esc(m.res) : '') + '</div>' +
         '<h3>' + esc(m.title) + '</h3><p>' + esc(m.desc) + '</p>' +
@@ -615,8 +615,8 @@
         artist: m.artist || '辣奶火锅',
         album: '翻唱 · 辣奶火锅',
         artwork: [
-          { src: m.cover || '/assets/img/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/assets/img/icon-192.png', sizes: '192x192', type: 'image/png' }
+          { src: m.cover || '/lanai-site/assets/img/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: '/lanai-site/assets/img/icon-192.png', sizes: '192x192', type: 'image/png' }
         ]
       });
     } catch (e) {}
@@ -659,9 +659,9 @@
       var playing = player.idx === i && !audio.paused && !audio.ended;
       return '<div class="track' + (player.idx === i ? ' on' : '') + '" data-i="' + i + '">' +
         '<button class="tr-play" type="button" data-play="' + i + '" aria-label="播放">' + (playing ? '❚❚' : '▶') + '</button>' +
-        '<img class="tr-cover" src="' + esc(m.cover || '/assets/img/avatar.png') + '" alt="" onerror="' + IMG_FB + '">' +
+        '<img class="tr-cover" src="' + esc(m.cover || '/lanai-site/assets/img/avatar.png') + '" alt="" onerror="' + IMG_FB + '">' +
         '<div class="tr-info"><b>' + esc(m.title) + '</b><span>' + esc(m.artist || '') + (m.size ? ' · ' + fmtSize(m.size) : '') + '</span></div>' +
-        '<a class="tr-dl" href="/music/download/' + encodeURIComponent(m.id) + '">下载</a></div>';
+        '<a class="tr-dl" href="/lanai-site/music/download/' + encodeURIComponent(m.id) + '">下载</a></div>';
     }).join('');
     $$('#trackList .track').forEach(function (el) {
       el.onclick = function (e) {
@@ -704,12 +704,12 @@
     document.body.classList.add('has-player');
     $('#plTitle').textContent = m.title;
     $('#plArtist').textContent = m.artist || '';
-    $('#plCover').src = m.cover || '/assets/img/avatar.png';
-    $('#cdCover').src = m.cover || '/assets/img/avatar.png';
+    $('#plCover').src = m.cover || '/lanai-site/assets/img/avatar.png';
+    $('#cdCover').src = m.cover || '/lanai-site/assets/img/avatar.png';
     $('#cdTitle').textContent = m.title;
     $('#cdArtist').textContent = m.artist || '';
-    $('#plDl').href = '/music/download/' + encodeURIComponent(m.id);
-    $('#cdDl').href = '/music/download/' + encodeURIComponent(m.id);
+    $('#plDl').href = '/lanai-site/music/download/' + encodeURIComponent(m.id);
+    $('#cdDl').href = '/lanai-site/music/download/' + encodeURIComponent(m.id);
     $('#plFill').style.width = '0%';
     $('#plDot').style.left = '0%';
     $('#plTime').textContent = '0:00 / 0:00';
@@ -1069,7 +1069,7 @@
       return '<div class="note"><h4>' + esc(n.title) + '</h4><p>' + esc(n.text) + '</p></div>';
     }).join('');
   }
-  var IMG_FB = "this.onerror=null;this.src='/assets/img/material-default.png'";
+  var IMG_FB = "this.onerror=null;this.src='/lanai-site/assets/img/material-default.png'";
   function renderGallery() {
     var items = site.fanart || [];
     $('#galCount').textContent = items.length + ' 件';
