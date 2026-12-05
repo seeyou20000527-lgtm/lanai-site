@@ -118,6 +118,13 @@ async function main() {
     await fs.writeFile(mp, JSON.stringify(man, null, 2));
   } catch (e) {}
   await rewritePaths(DOCS);
+  // 静态站没有后台，把「站务登录」指到正式站
+  try {
+    const ip = path.join(DOCS, 'index.html');
+    let t = await fs.readFile(ip, 'utf8');
+    t = t.replace(/href="\/admin"/g, 'href="https://lanai-site.onrender.com/admin" target="_blank" rel="noopener"');
+    await fs.writeFile(ip, t);
+  } catch (e) {}
 
   console.log('[static] built docs/ — songs:', (rewritten.songs || []).length,
     'music:', (rewritten.music || []).length,
